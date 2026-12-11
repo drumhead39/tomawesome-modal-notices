@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ['7.1.5', '7.2-RC3']
+        wordpress: ['7.1.5', '7.2']
     services:
       mysql:
         image: mysql:8.0
@@ -76,7 +76,7 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in 1 2 3 4 5; do
             if curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8877/ -o "$RUNNER_TEMP/home.html"; then
-          grep -q 'wp72-modal-rendered-fixture' "$RUNNER_TEMP/home.html"
+              grep -q 'wp72-modal-rendered-fixture' "$RUNNER_TEMP/home.html"
               exit 0
             fi
             sleep 2
